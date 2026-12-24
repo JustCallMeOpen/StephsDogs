@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This line makes the page fit phone screens properly -->
+<meta name="viewport" content="width=device-width">
+<title>Stephanie Stout, dog trainer</title>
+<!-- The short summary that search engines can show under the page title -->
+<meta name="description" content="Stephanie Stout is a certified Master Dog Trainer at Cedar Run Company in the Cedar Rapids, Iowa area. Read her story, see her credentials and get in touch.">
+<!-- Colors the browser bar teal on phones that support it -->
+<meta name="theme-color" content="#0f5257">
+<meta name="claude:search" content="An about-me page for Stephanie Stout, a dog trainer in the Cedar Rapids area. A visitor reads her story and credentials, sees where she works, looks at dog photos and a short clip, and finds how to contact her. Deep teal, mist grey and white with her name in cursive. A personal website, biography or trainer profile.">
+<!-- Load the two fonts: Alex Brush for her cursive name, Manrope for everything else -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* ===== 1. COLORS: change a color here and it updates everywhere ===== */
+:root{
+  color-scheme:light;
+  --teal:#0f5257;   /* buttons, her cursive name, the contact band */
+  --mist:#e9eff0;   /* the pale band behind the certificates */
+  --ink:#1c2f33;    /* normal text */
+  --white:#ffffff;
+}
+
+/* ===== 2. BASICS: rules for the whole page ===== */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;line-height:1.2;font-weight:700}
+h2{font-size:clamp(29px,3.2vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:21px;line-height:1.35;font-weight:700}
+p{max-width:62ch}
+/* Every picture fills its frame. "cover" trims the edges instead of squashing the picture */
+img,video{display:block;width:100%;height:auto;object-fit:cover;border-radius:16px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+/* Shows an outline around a link when someone moves through the page with the keyboard */
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* .inner keeps content from getting too wide on big screens */
+.inner{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ===== 3. TOP MENU ===== */
+header .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding-top:16px;padding-bottom:16px}
+header b{font-size:19px}
+nav{display:flex;flex-wrap:wrap;gap:0 28px}
+nav a{font-size:16px;font-weight:600;padding:10px 0}
+
+/* ===== 4. OPENING SCREEN: a wide photo with a white card overlapping its bottom edge ===== */
+/* object-position picks which part of the photo shows: first number is left/right, second is up/down */
+.hero-photo{height:clamp(360px,50vw,680px);object-position:36% 48%;border-radius:0}
+.card{
+  position:relative;
+  max-width:580px;
+  margin:-110px 0 0 auto;   /* the minus number pulls the card up over the photo */
+  padding:clamp(28px,4vw,48px);
+  display:grid;gap:16px;justify-items:start;
+  background:var(--white);
+  border-radius:16px;
+  box-shadow:0 18px 50px rgba(15,60,65,.16);
+}
+.script{font:400 clamp(50px,6vw,80px)/1.05 'Alex Brush',cursive;color:var(--teal)}
+.button{background:var(--teal);color:var(--white);font-weight:600;padding:10px 26px;border-radius:99px}
+
+/* ===== 5. SECTIONS: every band below the opening screen ===== */
+section{padding:clamp(56px,7vw,92px) 0}
+/* .two puts two things side by side */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px;align-items:center}
+.text{display:grid;gap:18px}
+.mist{background:var(--mist)}
+.teal{background:var(--teal);color:var(--white)}
+/* The training room photo is small, so this stops it stretching and going blurry */
+.small-photo{max-width:497px;justify-self:end}
+.wide{aspect-ratio:5/4;object-position:50% 18%}
+
+/* The two certificates: white cards of equal size */
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px}
+.certs>div{background:var(--white);border-radius:16px;overflow:hidden}
+.certs img{aspect-ratio:3/2;border-radius:0}
+/* class="whole" shows a picture without trimming its edges */
+.certs .whole{object-fit:contain}
+.certs .details{display:grid;gap:6px;padding:24px 28px 30px}
+
+/* ===== 6. GALLERY: one large photo, then rows of smaller ones ===== */
+#photos{padding-top:0}
+.lead{height:clamp(320px,46vw,600px);object-position:50% 0;margin-top:32px}
+/* New photos start a new row by themselves when a row is full */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-top:16px}
+.photos>*{aspect-ratio:4/5}
+/* Add class="top" to a photo when the top of it matters most */
+.photos .top{object-position:50% 0}
+
+/* ===== 7. CONTACT NUMBERS ===== */
+.numbers{display:flex;flex-wrap:wrap;gap:24px 56px}
+.numbers h3{font-size:17px;font-weight:500}
+.numbers a{display:inline-block;font-size:27px;font-weight:600;padding:6px 0;white-space:nowrap}
+
+footer{background:var(--teal);color:var(--white);padding-bottom:32px;font-size:15px}
+
+/* ===== 8. SMALL SCREENS: stack things that sit side by side ===== */
+/* Tablets: overlap the photo less, so the card does not cover the dog's face */
+@media(max-width:1000px){
+  .card{margin-top:-56px}
+}
+@media(max-width:760px){
+  .two,.certs{grid-template-columns:minmax(0,1fr)}
+  .small-photo{justify-self:start}
+}
+@media(max-width:600px){
+  nav{gap:0 18px}   /* keeps all four menu links on one line */
+  .photos{grid-template-columns:1fr 1fr;gap:12px}
+}
+/* Turn off smooth scrolling for visitors who ask for less motion */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- TOP MENU: each link jumps to the section with the matching id -->
+<header>
+  <div class="inner">
+    <b>Stephanie Stout</b>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#photos">Photos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- OPENING SCREEN: the wide photo, then the white card that overlaps it -->
+  <img class="hero-photo" src="img/hero-yard.jpg" width="1240" height="1424" alt="A German Shepherd type dog walking up to the camera in a sunny fenced yard with other dogs behind">
+  <div class="inner">
+    <div class="card">
+      <p class="script">Stephanie Stout</p>
+      <h1>About me</h1>
+      <p>A passion and love for dogs led me to training. Today I work at Cedar Run Company in the Cedar Rapids area.</p>
+      <a class="button" href="#contact">Contact me</a>
+    </div>
+  </div>
+
+  <!-- ABOUT: her story. When you have a clear portrait of Stephanie, it can replace the training room photo here -->
+  <section id="about">
+    <div class="inner two">
+      <div class="text">
+        <h2>It started with loving dogs</h2>
+        <p>I became a dog trainer because of my passion and love for dogs. I trained at Highland Canine Training's School for Dog Trainers, which certified me as a Master Dog Trainer. I also completed Fear Free's certification program for animal trainers.</p>
+        <p>I now work as a dog trainer at Cedar Run Company, which has two locations in Hiawatha, Iowa, next to Cedar Rapids.</p>
+      </div>
+      <img class="small-photo" src="img/training-room.jpg" width="497" height="350" loading="lazy" alt="Stephanie standing with a leashed dog in an indoor training room while a second dog looks on">
+    </div>
+  </section>
+
+  <!-- CREDENTIALS: one white card per certificate, with its picture on top and the details below -->
+  <section id="credentials" class="mist">
+    <div class="inner">
+      <h2>Education and certification</h2>
+      <div class="certs">
+        <div>
+          <img src="img/highland-certificate.jpg" width="1110" height="644" loading="lazy" alt="Highland Canine Training School for Dog Trainers certificate awarding Stephanie Stout the certification of Master Dog Trainer">
+          <div class="details">
+            <h3>Master Dog Trainer</h3>
+            <p>Certified by the School for Dog Trainers at Highland Canine Training.</p>
+          </div>
+        </div>
+        <div>
+          <img class="whole" src="img/fear-free-certificate.jpg" width="696" height="540" loading="lazy" alt="Fear Free certificate of completion awarded to Stephanie Stout, dated August 5, 2026">
+          <div class="details">
+            <h3>Fear Free Animal Trainer Certification Program</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK: the program described on Cedar Run's flyer -->
+  <section id="work">
+    <div class="inner two">
+      <img class="wide" src="img/frenchie.jpg" width="900" height="1200" loading="lazy" alt="A small black dog with upright ears standing on an indoor training floor">
+      <div class="text">
+        <h2>Play &amp; Train at Cedar Run</h2>
+        <p>In Cedar Run Company's Play &amp; Train program, dogs come to daycare two days a week for four weeks. Breakout sessions with the trainers add up to eight hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY: the large photo comes first. To add a smaller photo, copy an <img> line inside
+       <div class="photos">, then change the file name and the description (alt) -->
+  <section id="photos">
+    <div class="inner">
+      <h2>Gallery</h2>
+      <img class="lead" src="img/hero-golden.jpg" width="1080" height="1240" loading="lazy" alt="A red golden retriever smiling on a wooden deck with two other dogs nearby">
+      <div class="photos">
+        <img src="img/deck-brindle.jpg" width="900" height="1200" loading="lazy" alt="A brindle dog walking toward the camera with golden retrievers behind">
+        <img src="img/deck-shepherd.jpg" width="900" height="1200" loading="lazy" alt="A German Shepherd type dog standing on a wooden deck with other dogs">
+        <img class="top" src="img/event-table.jpg" width="760" height="1012" loading="lazy" alt="A German Shepherd type dog sitting behind a paw print table at an outdoor event">
+        <!-- This clip has no sound. It plays only when the visitor presses play -->
+        <video src="img/deck-dogs.mp4" poster="img/deck-dogs-poster.jpg" controls muted playsinline preload="none" aria-label="Short silent clip of golden retrievers on a deck"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT: Cedar Run's two published numbers. To add a number, copy one <div> block and change the details.
+       The tel: part is what a phone dials, so write it as +1 followed by ten digits. -->
+  <section id="contact" class="teal">
+    <div class="inner two">
+      <div class="text">
+        <h2>Talk to me about your dog today!</h2>
+        <p>Call Cedar Run Company in Hiawatha and ask for Stephanie.</p>
+      </div>
+      <div class="numbers">
+        <div><h3>2701 Stonegate Ct</h3><a href="tel:+13193931362">319-393-1362</a></div>
+        <div><h3>860 N 20th Ave</h3><a href="tel:+13192005381">319-200-5381</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="inner">Stephanie Stout, dog trainer. Cedar Rapids area, Iowa.</div></footer>
+</body>
+</html>
