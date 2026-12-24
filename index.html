@@ -111,6 +111,10 @@ footer{background:var(--teal);color:var(--white);padding-bottom:32px;font-size:1
   .two,.certs{grid-template-columns:minmax(0,1fr)}
   .small-photo{justify-self:start}
 }
+/* Phones and small tablets: the menu drops below the site name here, so center both */
+@media(max-width:700px){
+  header .inner,nav{justify-content:center}
+}
 @media(max-width:600px){
   nav{gap:0 18px}   /* keeps all four menu links on one line */
   .photos{grid-template-columns:1fr 1fr;gap:12px}
@@ -228,6 +232,6 @@ footer{background:var(--teal);color:var(--white);padding-bottom:32px;font-size:1
   </section>
 </main>
 
-<footer><div class="inner">Stephanie Stout, dog trainer. Cedar Rapids area, Iowa.</div></footer>
+<footer><div class="inner">Stephanie Stout, dog trainer. Cedar Rapids, IA</div></footer>
 </body>
 </html>
