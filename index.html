@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <!-- This line makes the page fit phone screens properly -->
 <meta name="viewport" content="width=device-width">
-<title>Stephanie Stout, dog trainer</title>
+<title>Steph's Pups | Stephanie Stout, dog trainer</title>
 <!-- The short summary that search engines can show under the page title -->
 <meta name="description" content="Stephanie Stout is a certified Master Dog Trainer at Cedar Run Company in the Cedar Rapids, Iowa area. Read her story, see her credentials and get in touch.">
 <!-- Colors the browser bar teal on phones that support it -->
 <meta name="theme-color" content="#0f5257">
 <meta name="claude:search" content="An about-me page for Stephanie Stout, a dog trainer in the Cedar Rapids area. A visitor reads her story and credentials, sees where she works, looks at dog photos and a short clip, and finds how to contact her. Deep teal, mist grey and white with her name in cursive. A personal website, biography or trainer profile.">
 <!-- Load the two fonts: Alex Brush for her cursive name, Manrope for everything else -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /* ===== 1. COLORS: change a color here and it updates everywhere ===== */
 :root{
@@ -43,7 +43,11 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 /* ===== 3. TOP MENU ===== */
 header .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding-top:16px;padding-bottom:16px}
-header b{font-size:19px}
+/* Site name in the top menu: large, extra bold and teal, with a paw print at each end.
+   min() shrinks it a little on very small phones so it stays on one line */
+header b{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:min(32px,9vw);line-height:1.3;font-weight:800;letter-spacing:-.03em;color:var(--teal)}
+/* The paw prints: change width to resize them. They copy the color of the site name */
+.paw{width:30px;height:30px;flex:none;fill:currentColor}
 nav{display:flex;flex-wrap:wrap;gap:0 28px}
 nav a{font-size:16px;font-weight:600;padding:10px 0}
 
@@ -120,7 +124,12 @@ footer{background:var(--teal);color:var(--white);padding-bottom:32px;font-size:1
 <!-- TOP MENU: each link jumps to the section with the matching id -->
 <header>
   <div class="inner">
-    <b>Stephanie Stout</b>
+    <!-- SITE NAME: each <svg> line draws one paw print. The name is on the line between them -->
+    <b>
+      <svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4.6" cy="11" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6" rx="2.4" ry="3.3"/><ellipse cx="14.8" cy="6" rx="2.4" ry="3.3"/><ellipse cx="19.4" cy="11" rx="2.3" ry="3"/><path d="M12 11.5c-3 0-6 3.6-6 6.3 0 2 1.5 2.9 3 2.9 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.5 0 3-.9 3-2.9 0-2.7-3-6.3-6-6.3z"/></svg>
+      Steph's Pups
+      <svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4.6" cy="11" rx="2.3" ry="3"/><ellipse cx="9.2" cy="6" rx="2.4" ry="3.3"/><ellipse cx="14.8" cy="6" rx="2.4" ry="3.3"/><ellipse cx="19.4" cy="11" rx="2.3" ry="3"/><path d="M12 11.5c-3 0-6 3.6-6 6.3 0 2 1.5 2.9 3 2.9 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.5 0 3-.9 3-2.9 0-2.7-3-6.3-6-6.3z"/></svg>
+    </b>
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#credentials">Credentials</a>
